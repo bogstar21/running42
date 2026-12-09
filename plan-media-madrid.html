@@ -113,6 +113,17 @@ h1 small{display:block;font-size:.42em;color:var(--tx2);font-weight:500;margin-t
 </div>
 </div>
 
+<div class="paces">
+<div class="lbl">Circuito Caixa Popular · Ciutat de València</div>
+<div class="pg">
+<div class="pc" style="border-color:rgba(74,158,224,.4)"><div class="n">17 Ene · 9:00 h · S-11</div><div class="v">Galápagos 3F · 5K</div><div class="d">Control · 23:00–23:30</div></div>
+<div class="pc" style="border-color:rgba(74,158,224,.4)"><div class="n">31 Ene · 9:00 h · S-9</div><div class="v">Never Stop Running · 5K</div><div class="d">Test 1 homologada · 22:40–23:00</div></div>
+<div class="pc" style="border-color:rgba(232,32,10,.45)"><div class="n">14 Feb · 9:00 h · S-7</div><div class="v">Volta a Peu Runners · 5K</div><div class="d">Test 2 homologada · 22:10–22:30</div></div>
+<div class="pc" style="opacity:.55"><div class="n">10 Abr · 18:00 h</div><div class="v">Volta a Peu Discapacitat</div><div class="d">6 días tras la media: solo trote o animar</div></div>
+<div class="pc" style="opacity:.55"><div class="n">9 y 30 May · 9:00 h</div><div class="v">Redolat · Marta Fernández</div><div class="d">Después de la media</div></div>
+</div>
+</div>
+
 <div class="main" id="plan"></div>
 <button class="top" id="top" aria-label="Subir">↑</button>
 
@@ -135,22 +146,22 @@ w:[
 {id:'R5',n:'R5 — Libre',d:'28 Dic – 3 Ene',v:'~25 km',r:[BASE('6 km @ 6:20'),BASE('8 km @ 6:15','Últimos 5 min con 4 rectas sueltas'),L('11 km @ 6:15','Última larga tranquila','Rodaje largo')],cf:'Sin CrossFit — el 4 de enero vuelve la estructura'}
 ]},
 {k:'c2',b:'Bloque 2',n:'Reconstruir la base',d:'4–31 Ene · 4 semanas',
-f:'Volumen de ~28 a ~33 km, larga de 12 a 15 km. Primeros toques de ritmo suave. CrossFit ×2 vuelve a ser parte de la semana.',
-note:'<b>CrossFit:</b> ×2, mínimo ×1 si no llegas. Evita piernas pesadas el día antes de la calidad o la larga. S-9 es semana de descarga.',
+f:'Volumen de ~28 a ~33 km, larga de 12 a 15 km. Primeros toques de ritmo suave. CrossFit ×2 vuelve a ser parte de la semana. Dos 5K del circuito: 17 Ene (control) y 31 Ene (Test 1).',
+note:'<b>CrossFit:</b> ×2, mínimo ×1 si no llegas. Evita piernas pesadas el día antes de la calidad o la larga. S-9 es semana de descarga. Las carreras del circuito caen en domingo: la larga se hace entre semana (lun–mié) y de jueves a sábado todo va suave.',
 w:[
 {id:'S-12',n:'S-12',d:'4–10 Ene',v:'~28 km',r:[BASE('8 km @ 6:15'),Q('8 km @ 6:10 + 6 rectas de 20 s','Las rectas al 90 %, recuperación andando','Rectas'),L('12 km @ 6:10')],cf:'CrossFit ×2 — retoma con cargas moderadas'},
-{id:'S-11',n:'S-11',d:'11–17 Ene',v:'~30 km',r:[BASE('8 km @ 6:10'),Q('Fartlek: 6 × (1 min @ 4:40 / 1 min suave)','2 km calentar + 2 km volver · ~8 km','Fartlek'),L('13 km @ 6:10')],cf:'CrossFit ×2'},
+{id:'S-11',n:'S-11 — 5K control',k:'test',d:'11–17 Ene',v:'🏁 5K',r:[BASE('8 km @ 6:10'),{c:'test',l:'17 Ene · 9:00 h — Carrera Popular Galápagos 3F (5K)',m:'Control: esfuerzo 85–90 %, objetivo 23:00–23:30 (4:36–4:42/km)',s:'2 km calentar + rectas. Sin taper y sin ir a tope: sirve para medir el punto de partida.'},L('13 km @ 6:10','Hazla lun–mié; jueves y viernes suaves o descanso')],cf:'CrossFit ×2 — sin piernas pesadas de jueves a sábado'},
 {id:'S-10',n:'S-10',d:'18–24 Ene',v:'~33 km',r:[BASE('9 km @ 6:05'),Q('Tempo: 2 × 8 min @ 4:40','Recuperación 2 min · 2 km calentar + 2 km volver','Primer tempo'),L('15 km @ 6:05')],cf:'CrossFit ×2'},
-{id:'S-9',n:'S-9 — descarga',d:'25–31 Ene',v:'~27 km',r:[BASE('8 km @ 6:10'),Q('8 km suaves + 6 rectas de 20 s','Mantener piernas vivas','Rectas'),L('12 km @ 6:10')],cf:'CrossFit ×2 (mín. ×1) — semana para absorber'}
+{id:'S-9',n:'S-9 — descarga + 5K',k:'test',d:'25–31 Ene',v:'🏁 5K',r:[BASE('8 km @ 6:10'),{c:'test',l:'31 Ene · 9:00 h — Never Stop Running (5K homologada)',m:'Test 1 a tope: objetivo 22:40–23:00 (4:32–4:36/km)',s:'Semana de descarga = piernas frescas. 2 km calentar + rectas. Sal a 4:35 y mantén.'},L('10 km @ 6:10','Hazla lun–mié; jueves y viernes suaves, sábado descanso','Rodaje largo')],cf:'CrossFit ×2 (mín. ×1) — sin piernas pesadas de jueves a sábado'}
 ]},
 {k:'c3',b:'Bloque 3',n:'Umbral y VO2',d:'1–28 Feb · 4 semanas',
-f:'Aquí se gana la rebaja de ritmo: tempo, series de 1000 m y larga progresiva. Termina con un test de 5K para calibrar el objetivo de la media.',
-note:'<b>Cómo leer el test 5K:</b> ~22:10 encaja con 4:50/km en la media (1:42:00). ~22:30 encaja con 4:55/km (1:43:30). ~22:55 encaja con sub-5:00. Si sale por encima de 22:45, pasamos a 4:55 y sin drama: ajustamos los ritmos del último bloque.',
+f:'Aquí se gana la rebaja de ritmo: tempo, series de 1000 m y larga progresiva. El 14 de febrero (5K homologada) es el test que decide el ritmo de la media.',
+note:'<b>Cómo leer el test 5K del 14 Feb:</b> ~22:10 encaja con 4:50/km en la media (1:42:00). ~22:30 encaja con 4:55/km (1:43:30). ~22:55 encaja con sub-5:00. Si sale por encima de 22:45, pasamos a 4:55 y sin drama: ajustamos los ritmos del último bloque.',
 w:[
 {id:'S-8',n:'S-8',d:'1–7 Feb',v:'~35 km',r:[BASE('9 km @ 6:05'),Q('Tempo: 3 × 10 min @ 4:38','Recuperación 2 min · ~10 km con calentamiento','Tempo'),L('16 km @ 6:05')],cf:'CrossFit ×2'},
-{id:'S-7',n:'S-7',d:'8–14 Feb',v:'~36 km',r:[BASE('9 km @ 6:00'),Q('6 × 1000 m @ 4:22','Recuperación 90 s · ~10 km con calentamiento','Series'),L('17 km @ 6:05','Últimos 3 km @ 5:15')],cf:'CrossFit ×2'},
-{id:'S-6',n:'S-6',d:'15–21 Feb',v:'~38 km',r:[BASE('10 km @ 6:00'),Q('Tempo continuo: 25 min @ 4:38','~10 km con calentamiento','Tempo largo'),L('18 km @ 6:00','Constante, sin apretar')],cf:'CrossFit ×2 — evita piernas fuertes antes de la larga'},
-{id:'S-5',n:'S-5 — test 5K',d:'22–28 Feb',k:'test',v:'🏁 5K',r:[BASE('8 km @ 6:10'),{c:'test',l:'Test — 5K a tope',m:'Objetivo: 22:10–22:45 (4:26–4:33/km)',s:'2 km calentar + rectas. Sal a 4:30 y mantén. Anota el tiempo exacto.'},L('14 km @ 6:05','Semana ligera por el test')],cf:'CrossFit ×1–2 — nada de piernas 3 días antes del test'}
+{id:'S-7',n:'S-7 — test 5K',k:'test',d:'8–14 Feb',v:'🏁 5K',r:[BASE('9 km @ 6:00'),{c:'test',l:'14 Feb · 9:00 h — VIII Volta a Peu Runners (5K homologada)',m:'Test 2, el importante: objetivo 22:10–22:30 (4:26–4:30/km)',s:'Decide el ritmo de la media: ~22:10 → 4:50 · ~22:30 → 4:55 · ~22:55 → sub-5:00. Sal a 4:30 y mantén.'},L('15 km @ 6:05','Hazla lun–mié; últimos 3 km @ 5:15. Jueves y viernes suaves, sábado descanso')],cf:'CrossFit ×1–2 — sin piernas pesadas de jueves a sábado'},
+{id:'S-6',n:'S-6',d:'15–21 Feb',v:'~38 km',r:[BASE('10 km @ 6:00'),Q('6 × 1000 m @ 4:22','Recuperación 90 s · ~10 km con calentamiento','Series'),L('18 km @ 6:00','Constante, sin apretar')],cf:'CrossFit ×2 — evita piernas fuertes antes de la larga'},
+{id:'S-5',n:'S-5 — descarga',d:'22–28 Feb',v:'~30 km',r:[BASE('8 km @ 6:10'),Q('Tempo continuo: 20 min @ 4:38','~8 km con calentamiento','Tempo'),L('14 km @ 6:05','Semana ligera tras el test')],cf:'CrossFit ×1–2'}
 ]},
 {k:'c4',b:'Bloque 4',n:'Específico media maratón',d:'1–21 Mar · 3 semanas',
 f:'Kilómetros a ritmo de media (4:50) dentro de las largas y en sesiones propias. S-2 es el ensayo general y el pico de volumen.',
