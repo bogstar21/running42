@@ -1,133 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Training Hub — Main Menu</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@300;400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --red: #E8200A;
-            --bg: #0A0A0A;
-            --bg2: #111111;
-            --bg3: #181818;
-            --text: #F0EDE8;
-            --text2: #A09890;
-            --border: rgba(255, 255, 255, 0.07);
+            --bg: #FAF8F5;
+            --card: #FFFFFF;
+            --ink: #26303B;
+            --ink2: #5F6B76;
+            --ink3: #98A1A9;
+            --line: #ECE7DF;
+            --sage: #5B8F7B;
+            --sagebg: #EAF2EE;
+            --sky: #5E8DB8;
+            --skybg: #EAF1F8;
+            --shadow: 0 1px 2px rgba(38, 48, 59, .04), 0 6px 18px rgba(38, 48, 59, .05);
+            color-scheme: light;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background: var(--bg);
-            color: var(--text);
-            font-family: 'Barlow', sans-serif;
+            color: var(--ink);
+            font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 2rem;
+            padding: calc(2rem + env(safe-area-inset-top, 0px)) 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px));
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 600px;
-            width: 100%;
-            text-align: center;
+        .container { max-width: 560px; width: 100%; }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: .6rem;
         }
 
         .hero-title {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-weight: 900;
-            font-size: clamp(40px, 8vw, 70px);
-            text-transform: uppercase;
-            line-height: 0.9;
-            margin-bottom: 3rem;
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(36px, 9vw, 54px);
+            line-height: 1.05;
+            margin-bottom: 2.2rem;
         }
 
-        .hero-title span {
-            color: var(--red);
-            display: block;
-        }
+        .hero-title span { color: var(--sage); }
 
-        .menu-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 
         .nav-button {
-            background: var(--bg2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 1.3rem 1.4rem;
             text-decoration: none;
-            color: var(--text);
-            transition: all 0.3s ease;
+            color: var(--ink);
+            box-shadow: var(--shadow);
+            transition: transform .2s ease, border-color .2s ease;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 8px;
+            gap: 6px;
         }
 
-        .nav-button:hover {
-            border-color: var(--red);
-            background: rgba(232, 32, 10, 0.05);
-            transform: translateY(-4px);
-        }
+        a.nav-button:hover { border-color: var(--sage); transform: translateY(-3px); }
 
         .btn-label {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: .08em;
             text-transform: uppercase;
-            color: var(--red);
+            color: var(--sage);
+            background: var(--sagebg);
+            border-radius: 20px;
+            padding: 2px 10px;
         }
 
         .btn-title {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-weight: 800;
-            font-size: 24px;
-            text-transform: uppercase;
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-size: 22px;
+            line-height: 1.2;
         }
 
-        .btn-desc {
-            font-size: 14px;
-            color: var(--text2);
-        }
+        .btn-desc { font-size: 14px; color: var(--ink2); }
+
+        .muted { opacity: .65; }
+        .muted .btn-label { color: var(--ink2); background: var(--bg); }
+        .soon .btn-label { color: var(--sky); background: var(--skybg); }
+        div.nav-button { box-shadow: none; border-style: dashed; }
     </style>
 </head>
 
 <body>
 
     <div class="container">
+        <div class="eyebrow">Temporada 2026–27</div>
         <h1 class="hero-title">Training <span>Dashboard</span></h1>
 
         <div class="menu-grid">
-           <!-- BUTTON 1 — NEXT GOAL -->
-            <a href="plan-media-madrid.html" class="nav-button">
-                <span class="btn-label">Siguiente objetivo · Media Maratón</span>
-                <span class="btn-title">21K Media Madrid · Sub-5:00</span>
-                <span class="btn-desc">4 Abr 2027 · 18 semanas desde el 30 de noviembre · recuperación + CrossFit.</span>
+            <!-- BUTTON 1 — NEXT GOAL -->
+            <a href="plan-maraton-zaragoza.html" class="nav-button">
+                <span class="btn-label">Siguiente objetivo · Maratón</span>
+                <span class="btn-title">Plan Maratón SUB 4 · Zaragoza</span>
+                <span class="btn-desc">18 Abr 2027 · 18 semanas desde el 14 de diciembre · meta 3:50 (rango 3:50–3:59).</span>
             </a>
 
-            <!-- BUTTON 2 — COMPLETED -->
-            <a href="plan-hybrid.html" class="nav-button" style="opacity:0.75;">
+            <!-- BUTTON 2 — COMING SOON -->
+            <div class="nav-button soon">
+                <span class="btn-label">Próximamente · Media Maratón</span>
+                <span class="btn-title">21K Valencia · PB</span>
+                <span class="btn-desc">24 Oct 2027 · meta 1:40–1:45 · plan tras Zaragoza.</span>
+            </div>
+
+            <!-- BUTTON 3 — COMPLETED -->
+            <a href="plan-hybrid.html" class="nav-button muted">
                 <span class="btn-label">Completado · Maratón</span>
                 <span class="btn-title">42K Firenze · 4:10</span>
                 <span class="btn-desc">29 Nov 2026 · Completado en 4:10.</span>
             </a>
 
-            <!-- BUTTON 3 — ARCHIVED -->
-            <a href="plan-5k.html" class="nav-button" style="opacity:0.5;">
+            <!-- BUTTON 4 — ARCHIVED -->
+            <a href="plan-5k.html" class="nav-button muted" style="opacity:.5;">
                 <span class="btn-label">Archivado · cancelado por enfermedad</span>
                 <span class="btn-title">5K Sub-22:00</span>
                 <span class="btn-desc">Objetivo abandonado — pivot al maratón.</span>
