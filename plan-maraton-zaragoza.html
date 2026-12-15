@@ -78,6 +78,12 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,8vw,42px);line-
 .mbox input{width:100%;margin:.9rem 0 .3rem;padding:.7rem;border:1px solid var(--line);border-radius:12px;font-size:20px;text-align:center;letter-spacing:.4em;background:var(--bg)}
 .mbox p{font-size:12px;color:var(--rose);min-height:18px}.mbox .row{display:flex;gap:8px;margin-top:.4rem}
 .mbox button{flex:1;padding:.7rem;border-radius:12px;border:1px solid var(--line);background:#fff;font:500 14px 'DM Sans',sans-serif;cursor:pointer}.mbox button.go{background:var(--sage);color:#fff;border-color:var(--sage)}
+.gym{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.3rem 1.15rem;box-shadow:var(--sh)}
+.gx{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.75rem 0;border-top:1px solid var(--line)}.gx:first-child{border-top:none}
+.gx b{display:block;font-size:14px;font-weight:500}.gx small{display:block;font-size:12px;color:var(--ink3)}
+.gx input{width:84px;padding:.5rem;border:1px solid var(--line);border-radius:10px;text-align:center;font:500 15px 'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+.gx input:disabled{background:transparent;border-color:transparent;color:var(--ink2)}
+.gx em{display:block;font-size:11px;color:var(--sage);font-style:normal;text-align:center;margin-top:2px}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}.chip.b{display:none}}
 </style>
 </head>
@@ -193,6 +199,14 @@ const enc=()=>{let n=0n;for(const c of '1'+keys().map(k=>S[k]?'1':'0').join(''))
 const dec=s=>{let n=0n;for(const c of s)n=n*36n+BigInt(parseInt(c,36));const b=n.toString(2).slice(1),o={};keys().forEach((k,i)=>{if(b[i]==='1')o[k]=true});return o};
 try{const p=new URLSearchParams(location.search).get('p');if(p&&/^[0-9a-z]+$/i.test(p)){S=dec(p.toLowerCase());SH=true;EDIT=false}}catch(e){}
 const canEdit=()=>EDIT&&!SH;
+const GX=[['bp','Press banca (barra o mancuernas)','Pecho plano · 4 × 8–10'],['pi','Press inclinado (mancuernas o máquina)','Pecho superior / hombro anterior · 3 × 10–12'],['re','Remo en polea baja o pecho apoyado','Espalda media, equilibrio postural · 3 × 10–12'],['cu','Curl de bíceps (barra Z o mancuernas inclinadas)','Superserie de brazos, 3 vueltas sin descanso · 10–12 reps'],['tr','Extensión de tríceps en polea con cuerda','Superserie de brazos, 3 vueltas sin descanso · 12–15 reps'],['el','Elevaciones laterales con mancuernas','Deltoides medio · 3 × 12–15'],['co','Core anti-rotación (plancha con desplazamiento o Pallof press)','3 × 10–12 por lado']];
+const GK='zgz_sub4_gym_v1';
+let G={};try{G=JSON.parse(localStorage.getItem(GK))||{}}catch(e){G={}}
+const saveG=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
+const gget=(x,i)=>{const m=G[x]||{};for(let j=i;j>=0;j--)if(m[j]!==undefined)return[m[j],j];return['',-1]};
+const gset=(x,i,v)=>{const m=G[x]=G[x]||{};Object.keys(m).forEach(k=>{if(+k>=i)delete m[k]});if(v!=='')m[i]=v;saveG()};
+const hasGym=w=>/^(CrossFit|Gimnasio)/.test(w.cf[0]);
+const gymHTML=i=>{const ed=canEdit();return `<h3 class="sec">Gimnasio · día de torso</h3><div class="gym">`+GX.map(x=>{const[v,j]=gget(x[0],i);const hint=v!==''&&j<i?`<em>desde S${j+1}</em>`:'';return `<div class="gx"><div><b>${x[1]}</b><small>${x[2]}</small></div><div><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="${v}" data-g="${x[0]}" aria-label="kg ${x[1]}" ${ed?'':'disabled'}>${hint}</div></div>`}).join('')+`</div><p class="sub" style="margin-top:.5rem">${ed?'Escribe los kg: se aplican a esta semana y a las siguientes. Si lo cambias en una semana posterior, las anteriores no se tocan.':'Los pesos se guardan en este dispositivo. Desbloquea con el PIN para editarlos.'}</p>`};
 function home(){
 const st=[['PB maratón','4:10:56','5:57/km'],['Meta','3:50','5:27/km'],['Rango','3:50–3:59','hasta 5:40/km'],['Pico','~58 km','semana 14'],['Madrid 4 Abr','Tirada divertida','no es carrera'],['Semanas','18','desde el 14 Dic']];
 const pc=[['Fácil','6:00–6:30'],['Larga','5:55–6:15'],['Ritmo maratón','5:27'],['Tempo','4:35–4:42'],['Series 1000 m','4:22'],['Madrid','5:25–5:35']];
@@ -214,6 +228,7 @@ return `<div class="${b.k}"><a class="back" href="#inicio">← Plan completo</a>
 <h3 class="sec">Enfoque de la semana</h3><div class="box-t">${w.foco}</div>
 <h3 class="sec">Sesiones de running</h3>${ses}
 <h3 class="sec">Fuerza y CrossFit</h3><div class="info"><b>${f[0]}</b>${f[1]}</div>
+${hasGym(w)?gymHTML(i):''}
 <h3 class="sec">Comida y peso</h3><div class="info"><b>Esta semana</b>${w.fuel||b.fuel}</div>
 <h3 class="sec">Ojo con…</h3><div class="info"><b>Señales a vigilar</b>${w.ojo||b.ojo}</div>
 ${canEdit()?`<button class="cta ${d?'on':''}" data-a="w">${d?'Semana completada ✓ (toca para deshacer)':'Marcar semana completada'}</button>`:`<div class="info" style="margin-top:1.4rem"><b>${d?'Semana completada ✓':'Modo lectura'}</b>${SH?'Vista compartida: solo se puede ver el progreso.':'Toca el candado de arriba e introduce el PIN para marcar sesiones.'}</div>`}
@@ -228,6 +243,9 @@ const w=W.find(x=>x.id===location.hash.slice(1));if(!w)return;
 if(t.dataset.a==='s'){const k=sk(w,+t.dataset.j);S[k]=!S[k]}
 else{const d=isDone(w);w.r.forEach((_,j)=>S[sk(w,j)]=!d)}
 save();const y=window.scrollY;view();window.scrollTo(0,y)});
+$('app').addEventListener('change',e=>{const t=e.target;if(!t.dataset.g||!canEdit())return;const w=W.find(x=>x.id===location.hash.slice(1));if(!w)return;
+const v=t.value.trim().replace(',','.');if(v!==''&&isNaN(+v))return;
+gset(t.dataset.g,W.indexOf(w),v);const y=window.scrollY;view();window.scrollTo(0,y)});
 const md=$('md'),pi=$('pi');
 const lockUI=()=>{$('lk').textContent=SH?'👁':(EDIT?'🔓':'🔒')};
 $('lk').addEventListener('click',()=>{if(SH)return;if(EDIT){EDIT=false;try{localStorage.removeItem(UK)}catch(e){}lockUI();view()}else{md.hidden=false;pi.value='';$('pe').textContent='';pi.focus()}});
